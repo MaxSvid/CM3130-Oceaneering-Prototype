@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survey library · Story Vision</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Top bar (same as the Compare page, other tab active) ===== -->
+  <header class="topbar">
+    <a class="brand" href="/">Story Vision</a>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" href="library.html" aria-current="page">Survey library</a>
+      <a class="tab" href="/">Compare</a>
+    </nav>
+    <div class="topbar-spacer"></div>
+  </header>
+
+  <div class="container">
+
+    <div class="page-header">
+      <div>
+        <h1>Survey library</h1>
+        <p>Store E57 scans with the date they were collected, then pick any two to compare.</p>
+      </div>
+    </div>
+
+    <!-- ===== 1. Add a survey ===== -->
+    <section class="card" aria-labelledby="upload-title">
+      <h2 id="upload-title" class="card-title" style="margin-bottom:12px">Add a survey</h2>
+
+      <form id="upload-form" class="upload-form" novalidate>
+        <!-- The drop zone is a <label> for the hidden file input:
+             clicking it opens the file picker, dropping a file onto it is handled in JS. -->
+        <label id="drop-zone" class="drop-zone" for="scan-input">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <span id="drop-title" class="drop-title">Drop an E57 scan here, or click to choose</span>
+          <span id="drop-hint" class="hint">.e57 files up to 2 GB</span>
+          <input id="scan-input" class="sr-only" type="file" accept=".e57">
+        </label>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="date-input">Date collected</label>
+            <input id="date-input" type="date" required>
+            <span class="hint" id="date-hint">Read from the scan name when available.</span>
+          </div>
+
+          <div class="field">
+            <label for="location-select">Location</label>
+            <select id="location-select"></select>
+            <input id="location-new" type="text" placeholder="New location name" hidden>
+          </div>
+
+          <div class="field">
+            <label for="label-input">Label (optional)</label>
+            <input id="label-input" type="text" maxlength="80" placeholder="e.g. After maintenance">
+          </div>
+
+          <div class="field">
+            <label for="picture-input">Survey photo (optional)</label>
+            <input id="picture-input" type="file" accept="image/jpeg,image/png">
+            <span class="hint">JPEG or PNG, used for the photo comparison.</span>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <div id="upload-progress" class="progress" hidden>
+            <div class="progress-bar"><span id="progress-fill"></span></div>
+            <span id="progress-text" class="hint">0%</span>
+          </div>
+          <p id="upload-error" class="form-error" role="alert" hidden></p>
+          <button id="upload-btn" class="btn btn-primary" type="submit" disabled>Add to library</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== 2. Timeline ===== -->
+    <section class="card lib-section" aria-labelledby="timeline-title">
+      <div class="card-head">
+        <h2 id="timeline-title" class="card-title">Timeline</h2>
+        <span id="count-label" class="hint"></span>
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <!-- ===== 3. Table ===== -->
+    <section class="card lib-section table-card" aria-label="Surveys">
+      <div class="table-wrap">
+        <table class="survey-table">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Select</span></th>
+              <th scope="col">Date collected</th>
+              <th scope="col">Label</th>
+              <th scope="col">Location</th>
+              <th scope="col">File</th>
+              <th scope="col">Size</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="sr-only">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="survey-rows"></tbody>
+        </table>
+        <p id="empty-msg" class="empty-msg" hidden>No surveys yet. Upload an E57 file above.</p>
+      </div>
+      <div class="table-footer">
+        <span id="selection-text" class="hint">Select two ready surveys to compare.</span>
+        <button id="compare-btn" class="btn btn-primary" type="button" disabled>Compare selected</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module" src="library.js"></script>
+</body>
+</html>

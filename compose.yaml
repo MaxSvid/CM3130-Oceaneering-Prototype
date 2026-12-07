@@ -1,0 +1,17 @@
+# Story Vision: run with   docker compose up -d   then open http://localhost:8000
+services:
+  app:
+    build: .
+    image: story-vision:latest
+    container_name: story-vision
+    restart: unless-stopped           
+
+    ports:
+      # "127.0.0.1:" = only THIS computer can open the app.
+      - "127.0.0.1:8000:8000"
+
+    volumes:
+      - ./data:/app/data
+
+    # Safety limit: a 26-million-point scan needs 2-3 GB while it is being prepared.
+    mem_limit: 4g

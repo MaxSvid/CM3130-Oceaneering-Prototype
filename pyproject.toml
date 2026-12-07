@@ -1,0 +1,23 @@
+[project]
+name = "e57-prototype"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.163.2",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "plyfile>=1.1.5",
+    "psutil>=7.2.2",
+    "pye57>=0.4.19",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

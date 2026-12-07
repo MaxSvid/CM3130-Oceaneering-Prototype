@@ -1,0 +1,36 @@
+{
+  "locations": [
+    "Office · Level 1",
+    "Office · Level 2"
+  ],
+  "surveys": [
+    {
+      "id": "e1b0faad",
+      "date": "2026-10-30",
+      "location": "Office · Level 1",
+      "label": "",
+      "scan": "scans/e1b0faad.e57",
+      "file_name": "BALMORAL-HUB-GDi-2986296-301026-Setup-005.e57",
+      "bytes": 599553024,
+      "picture": null,
+      "status": "ready",
+      "error": null,
+      "header_date": "2026-10-30",
+      "added_at": "2026-12-04T08:33:52Z"
+    },
+    {
+      "id": "d188150f",
+      "date": "2023-10-12",
+      "location": "Office · Level 1",
+      "label": "",
+      "scan": "scans/d188150f.e57",
+      "file_name": "BALMORAL-HUB-GDi-121023-Setup-017.e57",
+      "bytes": 589436928,
+      "picture": null,
+      "status": "ready",
+      "error": null,
+      "header_date": "2023-10-12",
+      "added_at": "2026-12-04T09:32:04Z"
+    }
+  ]
+}
